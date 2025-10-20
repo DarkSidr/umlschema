@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Администратор" as Admin
+
+rectangle "Система управления контентом для новостного сайта" {
+    
+    ' Основные прецеденты управления контентом
+    (Создание контента) as CreateContent
+    (Редактирование контента) as EditContent
+    (Удаление контента) as DeleteContent
+    
+    ' Вспомогательные прецеденты
+    (Авторизация в системе) as Login
+    (Загрузка изображений) as UploadImages
+    (Просмотр контента) as ViewContent
+    (Сохранение изменений) as SaveChanges
+    
+    ' Связи администратора с прецедентами
+    Admin --> Login
+    Admin --> CreateContent
+    Admin --> EditContent
+    Admin --> DeleteContent
+    Admin --> ViewContent
+    
+    ' Отношения Include
+    CreateContent ..> UploadImages : <<include>>
+    CreateContent ..> SaveChanges : <<include>>
+    EditContent ..> SaveChanges : <<include>>
+    
+    ' Отношения Extend
+    EditContent ..> UploadImages : <<extend>>
+}
+
+@enduml
